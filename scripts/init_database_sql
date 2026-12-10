@@ -1,0 +1,11 @@
+/* Creating DataBase*/
+CREATE DATABASE DWH;
+USE DWH;
+
+/* Creating Schema*/
+CREATE SCHEMA Bronze;
+GO
+CREATE SCHEMA Sliver;
+GO
+CREATE SCHEMA Gold;
+GO
