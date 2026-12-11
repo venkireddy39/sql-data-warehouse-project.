@@ -1,14 +1,70 @@
-CREATE TABLE Bronze.crm_cust_info(
-cst_id INT,
-cst_key NVARCHAR(50),
-cst_firstname NVARCHAR(50),
-cst_lastname NVARCHAR(50),
-cst_material_status NVARCHAR(50),
-cst_gndr NVARCHAR (50),
-cst_create_date DATE
+ /*
+===============================================================================
+Project       : Data Warehouse Project
+Layer         : Bronze Layer
+Purpose       : Create raw tables to store source data from CRM and ERP systems.
+Architecture  : Medallion Architecture (Bronze → Silver → Gold)
+
+Description:
+The Bronze layer stores raw data extracted from source systems with minimal
+transformations. It maintains the original structure of the source data.
+
+Source Systems:
+1. CRM - Customer Relationship Management
+2. ERP - Enterprise Resource Planning
+
+===============================================================================
+*/
+
+
+/*
+===============================================================================
+TABLE: bronze.crm_cust_info
+SOURCE: CRM
+PURPOSE: Stores customer master information extracted from the CRM system.
+
+COLUMN DESCRIPTIONS:
+cst_id                 - Unique customer ID
+cst_key                - Customer business key
+cst_firstname          - Customer first name
+cst_lastname           - Customer last name
+cst_material_status    - Customer marital status
+cst_gndr               - Customer gender
+cst_create_date        - Customer record creation date
+===============================================================================
+*/
+
+CREATE TABLE bronze.crm_cust_info (
+    cst_id INT,
+    cst_key NVARCHAR(50),
+    cst_firstname NVARCHAR(50),
+    cst_lastname NVARCHAR(50),
+    cst_material_status NVARCHAR(50),
+    cst_gndr NVARCHAR(50),
+    cst_create_date DATE
 );
 
- 
+
+/*
+===============================================================================
+TABLE: bronze.crm_sales_details
+SOURCE: CRM
+PURPOSE: Stores sales transaction details, including orders, products,
+         customers, delivery dates, sales amounts, and quantities.
+
+COLUMN DESCRIPTIONS:
+sls_ord_num  - Sales order number
+sls_prd_key  - Product business key
+sls_cust_id  - Customer ID associated with the order
+sls_order_dt - Order date stored as an integer
+sls_ship_dt  - Shipping date stored as an integer
+sls_due_dt   - Expected delivery date stored as an integer
+sls_sales    - Total sales amount
+sls_quantity - Number of products sold
+sls_price    - Product selling price
+===============================================================================
+*/
+
 CREATE TABLE bronze.crm_sales_details (
     sls_ord_num NVARCHAR(50),
     sls_prd_key NVARCHAR(50),
@@ -20,6 +76,26 @@ CREATE TABLE bronze.crm_sales_details (
     sls_quantity INT,
     sls_price INT
 );
+
+
+/*
+===============================================================================
+TABLE: bronze.crm_prd_info
+SOURCE: CRM
+PURPOSE: Stores product master information, including product details,
+         category, cost, and product validity periods.
+
+COLUMN DESCRIPTIONS:
+prd_id       - Unique product ID
+prd_key      - Product business key
+prd_nm       - Product name
+prd_cost     - Product cost
+prd_line     - Product product line
+prd_start_dt - Product record validity start date
+prd_end_dt   - Product record validity end date
+===============================================================================
+*/
+
 CREATE TABLE bronze.crm_prd_info (
     prd_id INT,
     prd_key NVARCHAR(50),
@@ -30,18 +106,87 @@ CREATE TABLE bronze.crm_prd_info (
     prd_end_dt DATETIME
 );
 
-CREATE TABLE bronze.erp_loc_a101 (
- cid NVARCHAR(50),
- cntry NVARCHAR(50)
- );
- CREATE TABLE bronze.erp_cust_az12(
- cid NVARCHAR(50),
- bdate DATE,
- gen NVARCHAR(50));
 
- CREATE TABLE bronze.erp_px_cat_g1v2 (
- id NVARCHAR(50),
- cat NVARCHAR(50),
- subcat NVARCHAR (50),
- maintenanance NVARCHAR(50)
- );
+/*
+===============================================================================
+TABLE: bronze.erp_loc_a101
+SOURCE: ERP
+PURPOSE: Stores customer location information, including customer identifiers
+         and country details.
+
+COLUMN DESCRIPTIONS:
+cid   - Customer identifier
+cntry - Customer country
+===============================================================================
+*/
+
+CREATE TABLE bronze.erp_loc_a101 (
+    cid NVARCHAR(50),
+    cntry NVARCHAR(50)
+);
+
+
+/*
+===============================================================================
+TABLE: bronze.erp_cust_az12
+SOURCE: ERP
+PURPOSE: Stores additional customer demographic information.
+
+COLUMN DESCRIPTIONS:
+cid   - Customer identifier
+bdate - Customer birth date
+gen   - Customer gender
+===============================================================================
+*/
+
+CREATE TABLE bronze.erp_cust_az12 (
+    cid NVARCHAR(50),
+    bdate DATE,
+    gen NVARCHAR(50)
+);
+
+
+/*
+===============================================================================
+TABLE: bronze.erp_px_cat_g1v2
+SOURCE: ERP
+PURPOSE: Stores product category and subcategory information.
+
+COLUMN DESCRIPTIONS:
+id              - Product category identifier
+cat             - Product category
+subcat          - Product subcategory
+maintenanance   - Product maintenance information
+===============================================================================
+*/
+
+CREATE TABLE bronze.erp_px_cat_g1v2 (
+    id NVARCHAR(50),
+    cat NVARCHAR(50),
+    subcat NVARCHAR(50),
+    maintenanance NVARCHAR(50)
+);
+
+
+/*
+===============================================================================
+END OF SCRIPT
+
+SUMMARY:
+CRM TABLES:
+1. crm_cust_info
+2. crm_sales_details
+3. crm_prd_info
+
+ERP TABLES:
+4. erp_loc_a101
+5. erp_cust_az12
+6. erp_px_cat_g1v2
+
+Total Tables Created: 6
+
+Next Step:
+Load raw CSV source files into the respective Bronze layer tables.
+===============================================================================
+*/
+```
